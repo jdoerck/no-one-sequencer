@@ -36,7 +36,7 @@ Voices are named for their role in the cycle, not after drum-kit parts. Don't re
 |---|---|---|
 | Pulse | low, heavy stroke | kick |
 | Drop | pitched body with a falling pitch | tom |
-| Tak | high, dry stroke (iqa') | snare |
+| Thaap | high, dry stroke (renamed from Tak on 2026-12-03 so the voice doesn't clash with the tak stroke) | snare |
 | Tali | burst of claps; tali is the clap that marks a tala | clap |
 | Tick | short, light metallic pulse | closed hat |
 | Bell | clangy timeline voice | clang |

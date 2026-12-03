@@ -30,9 +30,9 @@ export const VO = [
     send: 0.2,
   },
   {
-    n: 'Tak',
+    n: 'Thaap',
     mix: {level: 0.21, tune: 0, decay: 0.3},
-    fn: 'tak',
+    fn: 'thaap',
     open: {m: {rD: 1.8, rS: 1.3}, s: {tone: 0.3, bend: 0.2}},
     closed: {m: {rD: 0.5, rS: 0.5}, s: {tone: 0.8, bend: 0.05}},
     accent: {m: {bend: 1.5, rS: 0.6}, s: {}},

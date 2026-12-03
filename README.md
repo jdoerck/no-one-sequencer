@@ -29,7 +29,7 @@ Web Audio needs a secure context, so open it from localhost or https rather than
       dsp/                sample-level synthesis, no Web Audio
         util.js           TAU, noise, normalise
         biquad.js         per-sample biquad filter
-        voices.js         voice circuits (pulse, drop, tak, tali, tick, bell, breath, wash, ring)
+        voices.js         voice circuits (pulse, drop, thaap, tali, tick, bell, breath, wash, ring)
       audio/
         chain.js          output stage: spring reverb, tape drive, hiss, master
         engine.js         renders voice buffers, plays hits, re-renders on tune/decay

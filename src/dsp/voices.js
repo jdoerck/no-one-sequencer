@@ -47,7 +47,7 @@ export const V = {
     }
     return norm(o);
   },
-  tak(P, sr) {
+  thaap(P, sr) {
     const f0 = 1 / (TAU * P.rT * P.cT),
       tb = P.rD * P.cD,
       fc = 1 / (TAU * P.rF * P.cF),
