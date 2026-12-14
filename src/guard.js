@@ -1,6 +1,6 @@
 // The downbeat guard and step clock. Shared by live play and offline export.
 import {TAU} from './dsp/util.js';
-import {VO, WGT, NV, KHALI_HOLE} from './model/constants.js';
+import {VO, WGT, NV, KHALI_HOLE, BAR_WIN, BAR_THR} from './model/constants.js';
 
 export function newState() {
   return {
@@ -96,43 +96,65 @@ export function advance(S, p) {
   if (S.hist.length > 80) S.hist.shift();
   if (p.guard >= 1 && S.cool <= 0 && S.hist.length >= 64) {
     const win = S.hist.slice(-64),
-      thr = p.guard === 2 ? [1.6, 1.9] : [1.8, 2.15];
+      thr = p.guard === 2 ? 1.6 : 1.8;
     if (win.filter((h) => h.E > 0).length < 10) {
       tickClock(S);
       return ev;
     }
-    for (const [pi, P] of [
-      [0, 4],
-      [1, 8],
-    ]) {
-      const sums = new Float32Array(P);
-      let tot = 0;
-      win.forEach((h) => {
-        sums[h.t % P] += h.E;
-        tot += h.E;
+    let hit = null;
+    // Beat: energy summed by phase mod 4 over the whole window, peak against the mean.
+    const P = 4,
+      sums = new Float32Array(P);
+    let tot = 0;
+    win.forEach((h) => {
+      sums[h.t % P] += h.E;
+      tot += h.E;
+    });
+    let ph = 0;
+    for (let k = 1; k < P; k++) if (sums[k] > sums[ph]) ph = k;
+    if (tot > 0 && sums[ph] / (tot / P) > thr) hit = {P, ph, win};
+    if (!hit) hit = barPulse(S.hist.slice(-BAR_WIN), p.guard === 2 ? BAR_THR[1] : BAR_THR[0]);
+    if (hit) {
+      const vc = new Float32Array(NV);
+      hit.win.forEach((h) => {
+        if (h.t % hit.P === hit.ph) for (let i = 0; i < NV; i++) vc[i] += h.c[i];
       });
-      if (tot <= 0) break;
-      const mean = tot / P;
-      let ph = 0;
-      for (let k = 1; k < P; k++) if (sums[k] > sums[ph]) ph = k;
-      if (sums[ph] / mean > thr[pi]) {
-        const vc = new Float32Array(NV);
-        win.forEach((h) => {
-          if (h.t % P === ph) for (let i = 0; i < NV; i++) vc[i] += h.c[i];
-        });
-        let vi = 0;
-        for (let i = 1; i < NV; i++) if (vc[i] > vc[vi]) vi = i;
-        p.voices[vi].rot += 1;
-        S.moved++;
-        S.cool = 24;
-        S.flash = 1;
-        S.log = `Moved ${VO[vi].n.toLowerCase()} one step: a ${P === 4 ? 'beat' : 'bar'} pulse was forming`;
-        break;
-      }
+      let vi = 0;
+      for (let i = 1; i < NV; i++) if (vc[i] > vc[vi]) vi = i;
+      p.voices[vi].rot += 1;
+      S.moved++;
+      S.cool = 24;
+      S.flash = 1;
+      S.log = `Moved ${VO[vi].n.toLowerCase()} one step: a ${hit.P === 4 ? 'beat' : 'bar'} pulse was forming`;
     }
   }
   tickClock(S);
   return ev;
+}
+
+// Bar listener. Polymetric loops only line up for a few bars before drifting apart, so a 64-step
+// window averages a bar pulse away; it listens to the last BAR_WIN steps (4 bars) instead. Loops
+// of even length (6, 10, 14) pile their energy onto every other step, which is a 2-step grid,
+// not a bar, so the peak is measured against the steps of its own parity: a beat pulse (peak
+// repeated half a bar later) tops out at 2x, a lone bar peak reaches 4x. The peak step must also
+// hit in every bar of the window, at least as hard as the window's average step.
+function barPulse(win, thr) {
+  const P = 8,
+    sums = new Float32Array(P);
+  let tot = 0;
+  win.forEach((h) => {
+    sums[h.t % P] += h.E;
+    tot += h.E;
+  });
+  if (tot <= 0) return null;
+  let ph = 0;
+  for (let k = 1; k < P; k++) if (sums[k] > sums[ph]) ph = k;
+  let par = 0;
+  for (let k = ph % 2; k < P; k += 2) par += sums[k];
+  if (sums[ph] / (par / 4) <= thr) return null;
+  const mean = tot / win.length;
+  if (win.some((h) => h.t % P === ph && h.E < mean)) return null;
+  return {P, ph, win};
 }
 
 function tickClock(S) {

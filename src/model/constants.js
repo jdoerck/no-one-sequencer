@@ -107,6 +107,9 @@ export const LENS = [3, 5, 6, 7, 9, 10, 11, 13, 14, 15];
 export const AMP = [0, 0.32, 1, 1.1],
   WGT = [0, 0.3, 1, 1.7];
 export const GUARDS = ['Gentle', 'Strict', 'Absolute'];
+// Bar listener: window in steps (4 bars) and peak threshold against same-parity steps, Strict and Absolute.
+export const BAR_WIN = 32,
+  BAR_THR = [2.0, 1.7];
 // Khali share of each pass in percent (teental's khali is a quarter of its cycle), and the rule text.
 export const KHALI_W = [15, 40];
 // Steps of complete silence that open every khali when its hole option is on.

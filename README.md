@@ -56,7 +56,8 @@ Web Audio needs a secure context, so open it from localhost or https rather than
   (sine/square oscillators, noise and biquads computed sample by sample from RC values),
   then triggered with AudioBufferSourceNodes through the output chain.
 - `guard.js` keeps the last 64 steps of weighted hit energy. If the energy summed by
-  phase mod 4 (beat) or mod 8 (bar) peaks above a threshold, it rotates the voice
+  phase mod 4 (beat) peaks above a threshold, or a mod-8 phase (bar) stands out from
+  the steps of its own parity in every one of the last 4 bars, it rotates the voice
   contributing most by one step.
 - Rhythms are stored in localStorage (`noone-rhythm`). Export renders 32 seconds offline
   with the same guard and saves WAV + JSON in a zip.
