@@ -41,8 +41,7 @@ export const V = {
       ph += (f0 * (1 + dd * Math.exp(-t / tp))) / sr;
       lp += (rnd() - lp) * 0.08;
       o[i] = Math.tanh(
-        (Math.sin(TAU * ph) * Math.exp(-t / tau) + lp * 3 * P.noise * Math.exp(-t / 0.03)) *
-          1.4,
+        (Math.sin(TAU * ph) * Math.exp(-t / tau) + lp * 3 * P.noise * Math.exp(-t / 0.03)) * 1.4,
       );
     }
     return norm(o);
