@@ -122,7 +122,10 @@ export function loadStored() {
   let p;
   try {
     const s = localStorage.getItem(KEY);
-    p = s ? sanitize(JSON.parse(s)) : null;
+    const o = s ? JSON.parse(s) : null;
+    // Before the Hiss dial existed every rhythm was saved with the old fixed hiss of 0.08; treat that as off.
+    if (o && o.fx && o.fx.hiss === 0.08) o.fx.hiss = 0;
+    p = o ? sanitize(o) : null;
   } catch (e) {}
   return p || clone(PRESETS[0]);
 }
