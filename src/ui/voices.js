@@ -1,4 +1,4 @@
-// The dial panel: three dials on a Voice, Output or Khali page, and tempo set apart.
+// The dial panel: three or four dials on a Voice, Output or Khali page, and tempo set apart.
 import {$} from '../lib/dom.js';
 import {st} from '../state.js';
 import {VO, KHALI_W} from '../model/constants.js';
@@ -56,6 +56,7 @@ function outputPage() {
     ['spring', 'Spring', 0, 1, pct],
     ['drive', 'Drive', 0, 1, pct],
     ['master', 'Master', 0, 1.5, pct],
+    ['hiss', 'Hiss', 0, 1, pct],
   ].map(([k, label, min, max, fmt]) =>
     dial({
       label,
@@ -118,12 +119,13 @@ function khaliPage() {
 
 const PAGES = {voice: voicePage, output: outputPage, khali: khaliPage};
 
-// Rebuild the three slots (after a tab or voice change).
+// Rebuild the dial slots (after a tab or voice change).
 export function buildPanel() {
   const slots = $('#slots');
   slots.replaceChildren();
   live = PAGES[tab]();
   live.forEach((d) => slots.append(d.el));
+  slots.style.gridTemplateColumns = `repeat(${live.length}, minmax(0, 1fr))`;
   $('#panel').className = `panel v${st.sel}`;
   [...$('#tabs').children].forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.tab === tab)));
   refreshPanel();

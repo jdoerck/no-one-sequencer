@@ -96,7 +96,7 @@ export const VO = [
   },
 ];
 // Default output stage and tempo for new and preset rhythms.
-export const FX = {spring: 0.3, decay: 2, stone: 0.35, drive: 0.01, hiss: 0.08, master: 0.9};
+export const FX = {spring: 0.3, decay: 2, stone: 0.35, drive: 0.01, hiss: 0, master: 0.9};
 export const TEMPO = 87;
 // Number of voices. Rhythms store voices by position, so new voices go at the end.
 export const NV = VO.length;

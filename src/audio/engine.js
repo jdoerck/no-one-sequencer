@@ -45,7 +45,7 @@ const renderVoice = (ctx, p, i) => {
 export function makeBufs(ctx, p) {
   return VO.map((_, i) => renderVoice(ctx, p, i));
 }
-export const fxOf = (p) => Object.assign({decay: 2, stone: 0.35, hiss: 0.08}, p.fx);
+export const fxOf = (p) => Object.assign({decay: 2, stone: 0.35, hiss: 0}, p.fx);
 
 // Create the AudioContext on first user gesture. Returns false if audio is unavailable.
 export function ensure() {

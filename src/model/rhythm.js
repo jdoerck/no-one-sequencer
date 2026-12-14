@@ -111,6 +111,7 @@ export function sanitize(o) {
       ['spring', 0, 1],
       ['drive', 0, 1],
       ['master', 0, 1.5],
+      ['hiss', 0, 1],
     ])
       if (o.fx[k] !== undefined) p.fx[k] = n(o.fx[k], a, b, p.fx[k]);
   return p;
