@@ -37,12 +37,14 @@ export function setPlay(on) {
   if (on) {
     st.S = newState();
     nextT = st.AC.currentTime + 0.06;
+    st.CH.run(true, nextT);
     queue.length = 0;
     tick();
     timer = setInterval(tick, 25);
   } else {
     clearInterval(timer);
     timer = null;
+    if (st.CH) st.CH.run(false);
     queue.length = 0;
     st.shownT = -1;
     showNow();

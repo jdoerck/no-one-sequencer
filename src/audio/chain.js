@@ -1,4 +1,5 @@
 // Output stage: dry + spring-reverb send -> tape drive (waveshaper) -> master, with optional hiss.
+// The hiss is the running tape: it only sounds while the transport runs (see run()).
 import {TAU, rnd} from '../dsp/util.js';
 
 // Synthetic spring-tank impulse response.
@@ -48,6 +49,9 @@ export function chain(ctx, fx, withHiss) {
   sum.connect(sh).connect(out);
   sh.oversample = '2x';
   const hg = ctx.createGain();
+  hg.gain.value = 0;
+  let hissLvl = 0,
+    running = false;
   if (withHiss) {
     const nb = ctx.createBuffer(1, ctx.sampleRate * 2, ctx.sampleRate),
       nd = nb.getChannelData(0);
@@ -66,9 +70,16 @@ export function chain(ctx, fx, withHiss) {
     wet.gain.value = f.spring * 1.6;
     sh.curve = driveCurve(f.drive);
     sum.gain.value = 0.8;
-    hg.gain.value = f.hiss * 0.03;
+    hissLvl = f.hiss * 0.03;
+    if (running) hg.gain.setTargetAtTime(hissLvl, ctx.currentTime, 0.02);
     out.gain.value = f.master;
   };
+  // Fade the tape hiss in when the transport starts and out when it stops, at time t.
+  const run = (on, t = ctx.currentTime) => {
+    running = on;
+    hg.gain.cancelScheduledValues(t);
+    hg.gain.setTargetAtTime(on ? hissLvl : 0, t, on ? 0.03 : 0.12);
+  };
   upd(fx);
-  return {dry, send, out, conv, upd};
+  return {dry, send, out, conv, upd, run};
 }

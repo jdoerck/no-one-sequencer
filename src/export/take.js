@@ -23,11 +23,13 @@ async function exportTake() {
     ch.out.connect(oc.destination);
     const St = newState();
     let t = 0.02;
+    ch.run(true, t);
     while (t < secs) {
       const ev = advance(St, p);
       ev.forEach((e) => hit(oc, ch, bufs, p, e.v, e.s, t, e.a, e.hp));
       t += stepDur(St, p);
     }
+    ch.run(false, secs);
     const out = await oc.startRendering(),
       d = out.getChannelData(0);
     let pk = 0;
