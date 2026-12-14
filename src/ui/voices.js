@@ -125,7 +125,7 @@ export function buildPanel() {
   slots.replaceChildren();
   live = PAGES[tab]();
   live.forEach((d) => slots.append(d.el));
-  slots.style.gridTemplateColumns = `repeat(${live.length}, minmax(0, 1fr))`;
+  slots.dataset.n = live.length;
   $('#panel').className = `panel v${st.sel}`;
   [...$('#tabs').children].forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.tab === tab)));
   refreshPanel();

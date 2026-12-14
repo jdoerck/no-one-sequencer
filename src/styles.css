@@ -346,8 +346,9 @@ header {
   color: var(--paper-200);
 }
 
-/* Dial panel: tabs on the left, three dials, tempo set apart */
+/* Dial panel: tabs on the left, three or four dials, tempo set apart */
 .panel {
+  container-type: inline-size;
   display: flex;
   align-items: center;
   gap: var(--space-3);
@@ -377,9 +378,20 @@ header {
 .slots {
   flex: 1;
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  min-width: 0;
+  /* Each dial cell keeps at least 56px so the 52px knobs and their labels never overlap. */
+  grid-template-columns: repeat(3, minmax(56px, 1fr));
   gap: var(--space-1);
   align-items: start;
+}
+/* Four dials (Output page) sit two by two unless the panel is wide enough for one row. */
+.slots[data-n='4'] {
+  grid-template-columns: repeat(2, minmax(56px, 1fr));
+}
+@container (min-width: 420px) {
+  .slots[data-n='4'] {
+    grid-template-columns: repeat(4, minmax(56px, 1fr));
+  }
 }
 .dial {
   display: flex;
@@ -388,6 +400,7 @@ header {
   gap: 1px;
 }
 .dial svg {
+  flex: none;
   touch-action: none;
   cursor: ns-resize;
 }
