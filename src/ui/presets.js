@@ -70,14 +70,14 @@ function generate() {
   toast('New rhythm');
 }
 
-// Force pulse, thaap and tick onto a shared 6-step pulse so the guard has something to break up.
+// Force pulse, thaap and ceng onto a shared 6-step pulse so the guard has something to break up.
 // All hits sit on even steps of a 6-step loop, which lands every one of them on the same two
 // phases of a 4-step beat (the strongest pulse a non-bar length can make). Only one accent
 // falls on each step, so the accents are not unstacked into plain hits.
 const TEMPT_STEPS = {
   0: [0, 0, 3, 0, 2, 0], // pulse: accent, hit
   2: [0, 0, 0, 0, 3, 0], // thaap: accent
-  4: [0, 0, 2, 0, 2, 0], // tick: hit, hit
+  4: [0, 0, 2, 0, 2, 0], // ceng: hit, hit
 };
 function tempt() {
   const pat = st.pat;

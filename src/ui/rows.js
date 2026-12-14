@@ -14,7 +14,7 @@ const CX = 160,
   PITCH = (R0 - 26) / VO.length,
   THICK = PITCH - 4,
   GAP = 3;
-const bass = VO.map((v) => v.fn === 'pulse' || v.fn === 'drop');
+const bass = VO.map((v) => v.fn === 'pulse' || v.fn === 'ghe');
 let ring, rings, hubN, flashEl, keys;
 let groups = [],
   segs = [];

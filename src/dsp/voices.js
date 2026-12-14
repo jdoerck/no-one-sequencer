@@ -27,7 +27,7 @@ export const V = {
     }
     return norm(o);
   },
-  drop(P, sr) {
+  ghe(P, sr) {
     const f0 = 1 / (TAU * P.rT * P.cT),
       tau = P.rD * P.cD * (P.ring ? 2.5 : 1),
       tp = P.tp || (P.slack ? 0.2 : 0.06),
@@ -150,7 +150,7 @@ export const V = {
     }
     return norm(o);
   },
-  tick(P, sr) {
+  ceng(P, sr) {
     return V.metal(
       1 / (TAU * P.rM * P.cM),
       1 / (TAU * P.rB * P.cB),
@@ -178,7 +178,7 @@ export const V = {
     const b = 1 / (TAU * P.rM * P.cM);
     return V.metal(b, b * 6, P.rD * P.cD, 6, sr, 500 + P.tone * 6000, P.ring, 5);
   },
-  bell(P, sr) {
+  agogo(P, sr) {
     const f1 = 1 / (TAU * P.rA * P.cA),
       f2 = 1 / (TAU * P.rB * P.cB),
       tau = P.rD * P.cD,

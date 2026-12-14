@@ -17,9 +17,9 @@ export const VO = [
     send: 0.05,
   },
   {
-    n: 'Drop',
+    n: 'Ghe',
     mix: {level: 0.38, tune: 0, decay: 0.62},
-    fn: 'drop',
+    fn: 'ghe',
     open: {m: {rD: 1.5}, s: {drop: 1.2, tp: 0.1, noise: 0.1}},
     closed: {m: {rD: 0.4}, s: {drop: 0.3, noise: 0.5}},
     accent: {m: {drop: 1.3, noise: 2}, s: {tp: 0.05}},
@@ -56,9 +56,9 @@ export const VO = [
     send: 0.45,
   },
   {
-    n: 'Tick',
+    n: 'Ceng',
     mix: {level: 0.45, tune: 0, decay: 0.3},
-    fn: 'tick',
+    fn: 'ceng',
     open: {m: {rC: 2, rB: 1.25}, s: {}},
     closed: {m: {rC: 0.8, rB: 0.8}, s: {}},
     accent: {m: {rC: 0.7, rB: 0.85}, s: {}},
@@ -69,9 +69,9 @@ export const VO = [
     send: 0.15,
   },
   {
-    n: 'Bell',
+    n: 'Agogo',
     mix: {level: 0.23, tune: 0, decay: 0.3},
-    fn: 'bell',
+    fn: 'agogo',
     open: {m: {rD: 1.3}, s: {bend: 0.1}},
     closed: {m: {rD: 0.4}, s: {bend: 0.04}},
     accent: {m: {bend: 3}, s: {rust: true}},
@@ -120,7 +120,7 @@ export const KHALI_HOLE = 3;
 // High-pass cutoff (Hz) on the non-bass voices inside the khali.
 export const KHALI_HP = 350;
 export const KHALI_RULE =
-  'Khali: in a moving section of the cycle the bass closes. Pulse and Drop fall to ghosts while the other voices play on with their low end cut.';
+  'Khali: in a moving section of the cycle the bass closes. Pulse and Ghe fall to ghosts while the other voices play on with their low end cut.';
 // [minimum guard level, rule text]
 export const RULES = [
   [0, 'The first step of every loop can only whisper (ghost notes only).'],

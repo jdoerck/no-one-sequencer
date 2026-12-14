@@ -30,16 +30,16 @@ There are no tests yet. Web Audio needs localhost or https, not file://.
 
 ## Voices
 
-Voices are named for their role in the cycle, not after drum-kit parts. Don't reintroduce kick, snare, hat or similar terms in the UI, code or docs. This is a first pass, and J may still change the names.
+Voices are named for their role in the cycle, not after drum-kit parts. Don't reintroduce kick, snare, hat or similar terms in the UI, code or docs. Names come from tabla and other rhythmic cultures where a fitting term exists (2026-12-14). The "Was" column records the old kit part for history only.
 
 | Voice | Role | Was |
 |---|---|---|
 | Pulse | low, heavy stroke | kick |
-| Drop | pitched body with a falling pitch | tom |
+| Ghe | pitched body with a falling pitch; ghe is the open bayan stroke on tabla, bent in pitch with the wrist (was Drop until 2026-12-14) | tom |
 | Thaap | high, dry stroke (renamed from Tak on 2026-12-03 so the voice doesn't clash with the tak stroke) | snare |
 | Tali | burst of claps; tali is the clap that marks a tala | clap |
-| Tick | short, light metallic pulse | closed hat |
-| Bell | clangy timeline voice | clang |
+| Ceng | short, light metallic pulse; ceng-ceng are the small Balinese cymbals that play fast interlocking figures (was Tick until 2026-12-14) | closed hat |
+| Agogo | clangy timeline voice; agogo is the Yoruba bell that carries the timeline (was Bell until 2026-12-14) | clang |
 | Breath | soft exhale: band-passed noise that swells in and falls in pitch; low guard weight, a filler for quiet regions | new |
 | Wash (unused) | long metallic wash | open hat |
 | Ring (unused) | long decaying ring, punctuation | gong |
@@ -56,7 +56,7 @@ Rhythms store voices by position. Add a new voice at the end of `VO`, give every
   - The guard has no off switch.
 - New guard behaviour must run identically in live play and export, so put it in `guard.js`, not in the UI.
 - Step states: 0 off, 1 ghost (closed sound, quiet), 2 tak (closed sound), 3 dum (open sound, its own buffer). Accent is a separate flag per step (`acc`, 0 or 1) that only tak or dum can carry; it has its own `accent` overrides per voice. Each voice's `open`, `closed` and `accent` overrides sit in its `VO` entry in `constants.js`; `vParams()` applies them. Shift-click or long-press toggles an accent.
-- Khali: `advance()` in `guard.js` applies it to a moving region of the shared clock, before the guard sums energy. Each pass is 15-29 steps (no multiples of 4), redrawn every pass; the khali is the first `khali.w` percent of the pass (15-40, default 25, like teental's khali being a quarter of the cycle). Inside it the bass closes, as on tabla (dha becomes ta): Pulse and Drop fall to ghosts and lose accents, other voices play as written but high-passed at `KHALI_HP` (350 Hz) in `hit()`. `khali.hole` adds `KHALI_HOLE` (3) silent steps at the start. Rhythms store `khali: {on, w, hole}`; old saves load with it off. History: v1 one-level drop everywhere (inaudible), v2 ghosts plus Breath swell, v3 ghosts only with a rest after each (sounded like an LFO dip), v4 3-step hole, v5 (current) bass-only after reading how khali works on tabla.
+- Khali: `advance()` in `guard.js` applies it to a moving region of the shared clock, before the guard sums energy. Each pass is 15-29 steps (no multiples of 4), redrawn every pass; the khali is the first `khali.w` percent of the pass (15-40, default 25, like teental's khali being a quarter of the cycle). Inside it the bass closes, as on tabla (dha becomes ta): Pulse and Ghe fall to ghosts and lose accents, other voices play as written but high-passed at `KHALI_HP` (350 Hz) in `hit()`. `khali.hole` adds `KHALI_HOLE` (3) silent steps at the start. Rhythms store `khali: {on, w, hole}`; old saves load with it off. History: v1 one-level drop everywhere (inaudible), v2 ghosts plus Breath swell, v3 ghosts only with a rest after each (sounded like an LFO dip), v4 3-step hole, v5 (current) bass-only after reading how khali works on tabla.
 - Saved rhythms go through `sanitize()`. When you add a field to the rhythm model, add it there too, or old saves and imports will drop it.
 - After editing, run `npm run format`.
 

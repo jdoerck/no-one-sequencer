@@ -36,7 +36,7 @@ export function khaliDepth(S, p) {
   return k && k.on && S.khPos < khaliLen(S, k) ? 2 : 0;
 }
 // The low voices play the part of the tabla's bass drum, which is closed during khali.
-const BASS = VO.map((v) => v.fn === 'pulse' || v.fn === 'drop');
+const BASS = VO.map((v) => v.fn === 'pulse' || v.fn === 'ghe');
 
 // Inside the khali the bass closes, as on tabla (dha becomes ta): the low voices fall to ghosts and
 // lose their accents, and the other voices play as written. With hole on, the khali also opens with
