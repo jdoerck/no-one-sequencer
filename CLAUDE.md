@@ -62,7 +62,7 @@ Rhythms store voices by position. Add a new voice at the end of `VO`, give every
 
 ## Known issues
 
-- Beat listener: with legal loop lengths the mod-4 peak ratio over 64 steps rarely passes 1.8x, so beat moves are rare on Strict and Absolute. The bar listener had the same problem (ratio topped out near 1.9x against a 2.15x threshold, so it never fired) and was reworked in `barPulse()`: last 32 steps, peak against same-parity steps, peak must hit in all 4 bars. The beat listener may want the same treatment.
+- Guard listeners: with legal loop lengths, peak ratios over 64 steps stayed under the thresholds, so neither listener fired. The bar listener had the same problem (ratio topped out near 1.9x against a 2.15x threshold, so it never fired) and was reworked in `barPulse()`: last 32 steps, peak against same-parity steps, peak must hit in all 4 bars. The beat listener got the same rework in `beatPulse()`: last 16 steps, peak against the step half a beat away, peak must hit on all 4 beats.
 - `V.wash` and `V.ring` in `dsp/voices.js` are written but not used by any voice.
 - Copy rhythm has no matching paste or import.
 

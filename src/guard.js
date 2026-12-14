@@ -1,6 +1,6 @@
 // The downbeat guard and step clock. Shared by live play and offline export.
 import {TAU} from './dsp/util.js';
-import {VO, WGT, NV, KHALI_HOLE, BAR_WIN, BAR_THR} from './model/constants.js';
+import {VO, WGT, NV, KHALI_HOLE, BEAT_WIN, BEAT_THR, BAR_WIN, BAR_THR} from './model/constants.js';
 
 export function newState() {
   return {
@@ -95,24 +95,12 @@ export function advance(S, p) {
   S.hist.push({t: S.t, E, c: contrib});
   if (S.hist.length > 80) S.hist.shift();
   if (p.guard >= 1 && S.cool <= 0 && S.hist.length >= 64) {
-    const win = S.hist.slice(-64),
-      thr = p.guard === 2 ? 1.6 : 1.8;
+    const win = S.hist.slice(-64);
     if (win.filter((h) => h.E > 0).length < 10) {
       tickClock(S);
       return ev;
     }
-    let hit = null;
-    // Beat: energy summed by phase mod 4 over the whole window, peak against the mean.
-    const P = 4,
-      sums = new Float32Array(P);
-    let tot = 0;
-    win.forEach((h) => {
-      sums[h.t % P] += h.E;
-      tot += h.E;
-    });
-    let ph = 0;
-    for (let k = 1; k < P; k++) if (sums[k] > sums[ph]) ph = k;
-    if (tot > 0 && sums[ph] / (tot / P) > thr) hit = {P, ph, win};
+    let hit = beatPulse(S.hist.slice(-BEAT_WIN), p.guard === 2 ? BEAT_THR[1] : BEAT_THR[0]);
     if (!hit) hit = barPulse(S.hist.slice(-BAR_WIN), p.guard === 2 ? BAR_THR[1] : BAR_THR[0]);
     if (hit) {
       const vc = new Float32Array(NV);
@@ -130,6 +118,28 @@ export function advance(S, p) {
   }
   tickClock(S);
   return ev;
+}
+
+// Beat listener. Like the bar listener, a 64-step window averaged beat pulses away (the peak
+// ratio stayed under 1.65x against thresholds of 1.8x and 1.6x), so it listens to the last
+// BEAT_WIN steps (one bar of four beats). The peak is measured against the step half a beat
+// away, the only other step of its parity on a 4-step grid, so it tops out at 2x, and it must
+// hit on every beat in the window at least as hard as the window's average step.
+function beatPulse(win, thr) {
+  const P = 4,
+    sums = new Float32Array(P);
+  let tot = 0;
+  win.forEach((h) => {
+    sums[h.t % P] += h.E;
+    tot += h.E;
+  });
+  if (tot <= 0) return null;
+  let ph = 0;
+  for (let k = 1; k < P; k++) if (sums[k] > sums[ph]) ph = k;
+  if (sums[ph] / ((sums[ph] + sums[(ph + 2) % P]) / 2) <= thr) return null;
+  const mean = tot / win.length;
+  if (win.some((h) => h.t % P === ph && h.E < mean)) return null;
+  return {P, ph, win};
 }
 
 // Bar listener. Polymetric loops only line up for a few bars before drifting apart, so a 64-step

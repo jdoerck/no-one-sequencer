@@ -107,6 +107,9 @@ export const LENS = [3, 5, 6, 7, 9, 10, 11, 13, 14, 15];
 export const AMP = [0, 0.32, 1, 1.1],
   WGT = [0, 0.3, 1, 1.7];
 export const GUARDS = ['Gentle', 'Strict', 'Absolute'];
+// Beat listener: window in steps (one bar) and peak threshold against the step half a beat away, Strict and Absolute.
+export const BEAT_WIN = 16,
+  BEAT_THR = [1.6, 1.5];
 // Bar listener: window in steps (4 bars) and peak threshold against same-parity steps, Strict and Absolute.
 export const BAR_WIN = 32,
   BAR_THR = [2.0, 1.7];
